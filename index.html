@@ -4,8 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Journaling</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="navbar.css">
+  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="navbar.css?v=4">
+  <link rel="stylesheet" href="footer.css?v=1">
 </head>
 <body>
   <header class="site-navbar">
@@ -89,8 +90,9 @@
           </ul>
         </nav>
         <div class="character-row" aria-label="Karakterler">
+          <div class="character-polaroid" aria-hidden="true"></div>
           <img src="ily.png" alt="İly karakteri">
-          <img src="zera.png" alt="Zera karakteri">
+          <img src="yeni karakter.png" alt="Yeni karakter">
         </div>
       </aside>
       <div class="writing-area" aria-label="Defter önizlemeleri">
@@ -146,14 +148,15 @@
         <div id="flipbookContainer"></div>
       </div>
       <div class="flipbook-controls">
-        <button type="button" id="flipbookPrev">← Önceki</button>
-        <button type="button" id="flipbookNext">Sonraki →</button>
+        <button type="button" id="flipbookPrev">← Previous</button>
+        <button type="button" id="flipbookNext">Next →</button>
       </div>
     </section>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/page-flip/dist/js/page-flip.browser.min.js"></script>
-  <script src="navbar.js"></script>
-  <script src="script.js"></script>
+  <script src="navbar.js?v=4"></script>
+  <script src="script.js?v=3"></script>
+  <script src="footer.js?v=1"></script>
 </body>
 </html>

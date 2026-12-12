@@ -20,11 +20,9 @@
 .planner-body {
   min-height: 100dvh;
   background-color: var(--planner-bg);
-  background-image:
-    radial-gradient(circle, var(--planner-dot) 3px, transparent 4px),
-    radial-gradient(circle, var(--planner-dot) 3px, transparent 4px);
-  background-size: 44px 44px;
-  background-position: 0 0, 22px 22px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M8 5l1.8 4.1 4.4.2-3.4 2.7 1.1 4.2-3.9-2.5L4.1 16l1.1-4.2L1.8 9.1l4.4-.2L8 5zm24 20l1.8 4.1 4.4.2-3.4 2.7 1.1 4.2-3.9-2.5-3.9 2.5 1.1-4.2-3.4-2.7 4.4-.2L32 25z' fill='%23B5C4A0' fill-opacity='.45'/%3E%3C/svg%3E");
+  background-size: 40px 40px;
+  background-position: 20px 20px;
   background-repeat: repeat;
   color: var(--planner-ink);
 }
@@ -32,7 +30,7 @@
 .planner-header {
   min-height: 0;
   display: block;
-  padding: 34px 20px 32px;
+  padding: clamp(50px, 5vw, 68px) 20px 32px;
   border: 0;
   border-bottom: 2px solid var(--planner-card-border);
   background:
@@ -81,12 +79,12 @@
   position: absolute;
   z-index: 6;
   top: 0;
-  left: clamp(40px, 5vw, 60px);
-  width: clamp(160px, 17vw, 200px);
+  left: clamp(16px, 2.5vw, 32px);
+  width: clamp(120px, 14vw, 180px);
   height: auto;
   object-fit: contain;
   filter: drop-shadow(0 3px 4px rgba(57, 73, 91, 0.2));
-  transform: translateY(-50%) rotate(-3deg);
+  transform: translateY(-42%) rotate(-7deg);
 }
 
 .planner-buttons {
@@ -193,6 +191,41 @@
   gap: 22px;
 }
 
+.planner-brand-card[aria-labelledby="brand-youna"] .planner-card-layout {
+  align-items: center;
+}
+
+.planner-brand-card[aria-labelledby="brand-youna"] .planner-photo-grid {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+.planner-brand-card[aria-labelledby="brand-youna"] .planner-photo {
+  width: auto;
+  height: clamp(140px, 18vw, 220px);
+  flex: 0 0 auto;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.planner-brand-card[aria-labelledby="brand-youna"] .planner-image-frame {
+  height: 100%;
+  width: auto;
+  aspect-ratio: auto;
+}
+
+.planner-brand-card[aria-labelledby="brand-youna"] .planner-photo img {
+  width: auto;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+}
+
 .planner-card-layout-flow {
   grid-template-columns: minmax(0, 1.4fr) minmax(220px, 1fr);
 }
@@ -293,9 +326,40 @@
   position: relative;
   min-width: 0;
   margin: 0;
-  overflow: hidden;
   border: 1px solid rgba(57, 73, 91, 0.2);
   background: rgba(255, 255, 255, 0.36);
+}
+
+.planner-photo-frame {
+  box-sizing: border-box;
+  padding: 18px;
+  border: 0;
+  border-radius: 18px;
+  background: #F1DADF;
+  box-shadow: 0 5px 10px rgba(57, 73, 91, 0.16);
+  overflow: visible;
+}
+
+.planner-photo-frame .planner-image-frame {
+  z-index: 1;
+  overflow: hidden;
+  border: 3px solid #FFFFFF;
+  border-radius: 11px;
+  background: #FFFFFF;
+}
+
+.planner-brand-card[aria-labelledby="brand-core"] .planner-photo,
+.planner-brand-card[aria-labelledby="brand-prev"] .planner-photo,
+.planner-brand-card[aria-labelledby="brand-flow"] .planner-photo {
+  width: 80%;
+  justify-self: center;
+  overflow: visible;
+}
+
+.planner-brand-card[aria-labelledby="brand-core"] .planner-image-frame,
+.planner-brand-card[aria-labelledby="brand-prev"] .planner-image-frame,
+.planner-brand-card[aria-labelledby="brand-flow"] .planner-image-frame {
+  overflow: visible;
 }
 
 .planner-image-frame {
@@ -314,6 +378,88 @@
   overflow: visible;
   padding: 0;
   border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.planner-brand-card[aria-labelledby="brand-biraru"] .planner-photo-frame {
+  box-sizing: border-box;
+  padding: 8px;
+  border: 0;
+  border-radius: 18px;
+  background: #F1DADF;
+  box-shadow: 0 5px 10px rgba(57, 73, 91, 0.16);
+  overflow: visible;
+}
+
+.planner-brand-card[aria-labelledby="brand-biraru"] .planner-photo-frame .planner-image-frame {
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.planner-photo-grid .planner-brand-card,
+.planner-brand-card .planner-photo-frame,
+.planner-photo-grid .planner-photo-frame {
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 18px;
+  background: #F1DADF;
+  box-shadow: 0 5px 10px rgba(57, 73, 91, 0.16);
+  overflow: visible;
+}
+
+.planner-photo-grid .planner-photo-frame {
+  padding: 18px;
+}
+
+.planner-photo-grid .planner-photo-frame .planner-image-frame {
+  overflow: visible;
+  border: 3px solid #FFFFFF;
+  border-radius: 11px;
+  background: #FFFFFF;
+  box-shadow: none;
+}
+
+.planner-brand-card[aria-labelledby="brand-youna"] .planner-photo-frame,
+.planner-brand-card[aria-labelledby="brand-core"] .planner-photo-frame,
+.planner-brand-card[aria-labelledby="brand-prev"] .planner-photo-frame,
+.planner-brand-card[aria-labelledby="brand-flow"] .planner-photo-frame {
+  box-sizing: border-box;
+  padding: 18px;
+  border: 0;
+  border-radius: 18px;
+  background: #F1DADF;
+  box-shadow: 0 5px 10px rgba(57, 73, 91, 0.16);
+  overflow: visible;
+}
+
+.planner-brand-card[aria-labelledby="brand-youna"] .planner-photo-frame .planner-image-frame,
+.planner-brand-card[aria-labelledby="brand-core"] .planner-photo-frame .planner-image-frame,
+.planner-brand-card[aria-labelledby="brand-prev"] .planner-photo-frame .planner-image-frame,
+.planner-brand-card[aria-labelledby="brand-flow"] .planner-photo-frame .planner-image-frame {
+  overflow: visible;
+  border: 3px solid #FFFFFF;
+  border-radius: 11px;
+  background: #FFFFFF;
+  box-shadow: none;
+}
+
+.planner-brand-card[aria-labelledby="brand-biraru"] .planner-photo-frame {
+  padding: 8px;
+  border: 0;
+  border-radius: 18px;
+  background: #F1DADF;
+  box-shadow: 0 5px 10px rgba(57, 73, 91, 0.16);
+  overflow: visible;
+}
+
+.planner-brand-card[aria-labelledby="brand-biraru"] .planner-photo-frame .planner-image-frame {
+  overflow: visible;
+  border: 0;
+  border-radius: 18px;
   background: transparent;
   box-shadow: none;
 }
@@ -533,7 +679,7 @@
   }
 
   .planner-header {
-    padding: 54px 16px 32px;
+    padding: clamp(42px, 10vw, 54px) 16px 32px;
   }
 
   .planner-title-frame {
@@ -542,7 +688,7 @@
   }
 
   .planner-clip {
-    left: clamp(24px, 8vw, 40px);
+    left: clamp(8px, 3vw, 18px);
     width: clamp(90px, 24vw, 125px);
   }
 
@@ -570,6 +716,14 @@
 
   .planner-photo-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .planner-brand-card[aria-labelledby="brand-youna"] .planner-photo-grid {
+    display: flex;
+  }
+
+  .planner-brand-card[aria-labelledby="brand-youna"] .planner-photo {
+    height: clamp(120px, 28vw, 180px);
   }
 
   .planner-photo-grid > .planner-photo:last-child:nth-child(3n + 1),

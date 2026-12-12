@@ -178,9 +178,10 @@
   overflow: visible;
   border-radius: 8px;
   background-color: #FAF8F1;
-  background-image:
-    repeating-linear-gradient(0deg, transparent 0 23px, rgba(132, 119, 99, 0.14) 23px 24px),
-    repeating-linear-gradient(90deg, transparent 0 23px, rgba(132, 119, 99, 0.14) 23px 24px);
+  background-image: url("../supplies/suppliesarka.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   box-shadow: 0 5px 8px rgba(45, 43, 41, 0.2);
 }
 

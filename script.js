@@ -182,21 +182,11 @@ document.addEventListener("keydown", (event) => {
 
 const stage = document.querySelector(".stage");
 const stageWrap = document.querySelector(".stage-wrap");
-const designWidth = 1440;
 
 function scaleStage() {
   if (!stage || !stageWrap) return;
-
-  const viewportWidth = document.documentElement.clientWidth;
-  const scale = viewportWidth < 860
-    ? 1
-    : Math.min(1, viewportWidth / designWidth);
-  const stageHeight = stage.offsetHeight;
-
-  stage.style.transform = scale === 1 ? "none" : `scale(${scale})`;
-  stageWrap.style.height = viewportWidth < 860
-    ? `${stageHeight}px`
-    : `${stageHeight * scale}px`;
+  stage.style.transform = "none";
+  stageWrap.style.height = "auto";
 }
 
 window.addEventListener("load", scaleStage);

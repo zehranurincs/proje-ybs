@@ -13,34 +13,22 @@ const plannerBrands = [
     tapeRotation: "-4deg",
     photos: [
       {
-        file: "youna5.jpg",
-        width: 967,
-        height: 1072,
-        alt: "Youna 2027 planner red cover and available colors"
-      },
-      {
-        file: "youna4.jpg",
-        width: 628,
-        height: 1252,
-        alt: "Youna planner weekly and monthly page layouts"
-      },
-      {
-        file: "youna1.jpg",
-        width: 850,
-        height: 1276,
-        alt: "Youna planner covers in several colors"
-      },
-      {
         file: "youna2.jpg",
         width: 882,
         height: 1221,
-        alt: "Youna planner weekly layout"
+        alt: "Youna ajanda aylik ve haftalik ic gorunum"
+      },
+      {
+        file: "youna5.jpg",
+        width: 967,
+        height: 1072,
+        alt: "Dik duran Youna ajanda renkleri"
       },
       {
         file: "youna3.jpg",
         width: 895,
         height: 1253,
-        alt: "Youna planner monthly overview and daily pages"
+        alt: "Youna ajanda haftalik ve aylik ic gorunum"
       }
     ]
   },
@@ -218,7 +206,7 @@ const plannerImageFolder = "../planner/";
 
 function createPhoto(photo, className) {
   const figure = document.createElement("figure");
-  figure.className = `${className} planner-image`;
+  figure.className = `${className} planner-image planner-photo-frame`;
 
   const imageFrame = document.createElement("button");
   imageFrame.type = "button";

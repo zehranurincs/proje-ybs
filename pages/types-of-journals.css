@@ -126,6 +126,110 @@
   max-width: none;
   object-fit: cover;
   object-position: center;
+  cursor: zoom-in;
+}
+
+.types-image-lightbox {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 220ms ease, visibility 0s linear 220ms;
+}
+
+.types-image-lightbox.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 220ms ease, visibility 0s linear 0s;
+}
+
+.types-image-lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: rgba(35, 31, 28, 0.78);
+  cursor: zoom-out;
+}
+
+.types-image-lightbox-dialog {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 56px 64px;
+  pointer-events: none;
+}
+
+.types-image-lightbox-image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(90vw, 1400px);
+  max-height: 85vh;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 12px 36px rgba(24, 20, 18, 0.35);
+  transform: scale(0.92);
+  transition: transform 220ms ease;
+  pointer-events: auto;
+}
+
+.types-image-lightbox.is-open .types-image-lightbox-image {
+  transform: scale(1);
+}
+
+.types-image-lightbox-close {
+  position: absolute;
+  z-index: 2;
+  top: 20px;
+  right: 20px;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  background: rgba(35, 31, 28, 0.72);
+  color: #FFFFFF;
+  font: 30px/1 Arial, sans-serif;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.types-image-lightbox-close:hover,
+.types-image-lightbox-close:focus-visible {
+  background: rgba(35, 31, 28, 0.95);
+  outline: 2px solid #FFFFFF;
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .types-image-lightbox-dialog {
+    padding: 52px 16px;
+  }
+
+  .types-image-lightbox-image {
+    max-width: 90vw;
+    max-height: 82vh;
+  }
+
+  .types-image-lightbox-close {
+    top: 12px;
+    right: 12px;
+  }
 }
 
 .journal-type-content {
